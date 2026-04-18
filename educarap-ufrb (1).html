@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>EducaRap UFRB</title>
+<meta name="description" content="Programa de extensão e Ponto de Cultura da UFRB. Hip-Hop, educação e cultura no Recôncavo Baiano." />
+<meta name="author" content="EducaRap UFRB" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="EducaRap UFRB" />
+<meta property="og:description" content="Programa de extensão e Ponto de Cultura da UFRB." />
+<style>
+  /* ================ RESET ================ */
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  img,svg{display:block;max-width:100%}
+  button,input,textarea{font:inherit;color:inherit;background:none;border:none;outline:none}
+  a{color:inherit;text-decoration:none}
+  ul{list-style:none}
+
+  /* ================ TOKENS ================ */
+  :root{
+    --bg:hsl(0 0% 5%);
+    --fg:hsl(0 0% 100%);
+    --muted:hsl(0 0% 60%);
+    --orange:hsl(18 100% 50%);
+    --purple:hsl(272 100% 50%);
+    --yellow:hsl(50 100% 50%);
+    --gray:hsl(0 0% 10%);
+    --paper:#f5f5f5;
+    --paper2:#e5e5e5;
+    --display:Impact,"Arial Black","Helvetica Neue",sans-serif;
+    --body:"Helvetica Neue",Arial,sans-serif;
+  }
+
+  body{
+    background:var(--bg);color:var(--fg);
+    font-family:var(--body);
+    -webkit-font-smoothing:antialiased;
+    line-height:1.5;
+  }
+  ::selection{background:var(--yellow);color:var(--bg)}
+
+  .container{max-width:1280px;margin:0 auto;padding:0 1.5rem}
+  .display{font-family:var(--display);font-weight:900;letter-spacing:-.02em;text-transform:uppercase;line-height:1}
+
+  /* ================ NAVBAR ================ */
+  .nav{
+    position:sticky;top:0;z-index:40;
+    background:hsla(0 0% 5% /.95);
+    backdrop-filter:blur(6px);
+    border-bottom:4px solid var(--fg);
+    display:flex;align-items:center;justify-content:space-between;
+    padding:1rem 1.5rem;
+  }
+  .logo{font-family:var(--display);font-size:1.5rem;letter-spacing:-.02em;text-transform:uppercase}
+  .logo .o{color:var(--orange)}
+  .logo .p{color:var(--purple)}
+  .nav-links{display:none;gap:2rem;align-items:center;font-weight:700;text-transform:uppercase;letter-spacing:.15em;font-size:.85rem}
+  .nav-links a{transition:color .2s}
+  .nav-links a:hover{color:var(--yellow)}
+  .nav-cta{background:var(--fg);color:var(--bg);padding:.5rem 1rem;transition:background .2s,color .2s}
+  .nav-cta:hover{background:var(--orange);color:var(--fg)}
+  .menu-btn{background:none;border:none;color:var(--fg);cursor:pointer;display:block}
+  .mobile-menu{
+    display:none;position:absolute;top:100%;left:0;width:100%;
+    background:var(--bg);border-bottom:4px solid var(--fg);
+    flex-direction:column;align-items:center;gap:1.5rem;padding:2rem;
+    font-weight:700;text-transform:uppercase;letter-spacing:.15em;font-size:.85rem;
+  }
+  .mobile-menu.open{display:flex}
+  .mobile-menu a:hover{color:var(--yellow)}
+  .mobile-menu a.cta{background:var(--fg);color:var(--bg);padding:.5rem 1rem}
+  @media(min-width:768px){
+    .nav-links{display:flex}
+    .menu-btn{display:none}
+    .mobile-menu{display:none!important}
+  }
+
+  /* ================ HERO ================ */
+  .hero{padding:4rem 1.5rem 6rem;overflow:hidden}
+  .hero h1{
+    font-family:var(--display);text-transform:uppercase;
+    font-size:clamp(2.75rem,9vw,9rem);line-height:.85;letter-spacing:-.03em;
+    margin-bottom:2rem;
+  }
+  .hero h1 .y{color:var(--yellow)}
+  .hero h1 .o{color:var(--orange)}
+  .hero p{max-width:50ch;font-size:1.125rem;color:var(--muted);font-weight:500;margin-bottom:3rem}
+  @media(min-width:768px){.hero p{font-size:1.25rem}}
+  .btn-row{display:flex;flex-wrap:wrap;gap:1rem}
+  .btn{
+    display:inline-block;padding:1rem 2rem;
+    font-family:var(--display);text-transform:uppercase;font-size:1.125rem;
+  }
+  @media(min-width:768px){.btn{font-size:1.25rem}}
+  .btn-primary{background:var(--purple);color:var(--fg);transform:skewX(-12deg);transition:transform .2s}
+  .btn-primary:hover{transform:skewX(0)}
+  .btn-outline{border:4px solid var(--fg);color:var(--fg);transition:background .2s,color .2s,border-color .2s}
+  .btn-outline:hover{background:var(--yellow);color:var(--bg);border-color:var(--yellow)}
+
+  /* ================ SOBRE ================ */
+  .sobre{background:var(--paper2);color:var(--bg);padding:5rem 1.5rem}
+  .sobre-grid{display:flex;flex-direction:column;gap:3rem;align-items:flex-start}
+  @media(min-width:768px){.sobre-grid{flex-direction:row}}
+  .sobre-head{flex:0 0 33%}
+  .sobre-head h2{font-family:var(--display);text-transform:uppercase;font-size:clamp(2.25rem,5vw,3rem);line-height:1;margin-bottom:1.5rem}
+  .sobre-head .bar{height:.5rem;width:6rem;background:var(--orange)}
+  .cards{flex:1;display:grid;grid-template-columns:1fr;gap:2rem}
+  @media(min-width:640px){.cards{grid-template-columns:1fr 1fr}}
+  .wp{
+    position:relative;background:var(--paper);padding:1.5rem;
+    box-shadow:8px 8px 0 0 #000;transition:transform .2s,box-shadow .2s;
+  }
+  .wp:hover{transform:translate(-4px,-4px);box-shadow:12px 12px 0 0 #000}
+  .wp h3{font-family:var(--display);text-transform:uppercase;font-size:1.25rem;margin-bottom:1rem}
+  @media(min-width:768px){.wp h3{font-size:1.5rem}}
+  .wp p{font-weight:500;line-height:1.6}
+  .wp.r1{transform:rotate(-1deg)} .wp.r1:hover{transform:rotate(-1deg) translate(-4px,-4px)}
+  .wp.r2{transform:rotate(2deg);background:var(--orange);color:var(--fg)} .wp.r2:hover{transform:rotate(2deg) translate(-4px,-4px)}
+  .wp.r3{transform:rotate(-2deg)} .wp.r3:hover{transform:rotate(-2deg) translate(-4px,-4px)}
+  .wp.r4{transform:rotate(1deg);background:var(--purple);color:var(--fg)} .wp.r4:hover{transform:rotate(1deg) translate(-4px,-4px)}
+  .wp .c-purple{color:var(--purple)} .wp .c-orange{color:var(--orange)}
+
+  /* ================ AÇÕES ================ */
+  .acoes{padding:6rem 1.5rem}
+  .acoes h2{font-family:var(--display);text-transform:uppercase;font-size:clamp(2.25rem,5vw,3rem);text-align:center;margin-bottom:3rem}
+  .acoes h2 .o{color:var(--orange)}
+  .acoes-grid{display:grid;grid-template-columns:1fr;gap:.25rem}
+  @media(min-width:1024px){.acoes-grid{grid-template-columns:1fr 1fr}}
+  .acao{position:relative;border:4px solid var(--fg);padding:2rem;overflow:hidden}
+  @media(min-width:768px){.acao{padding:3rem}}
+  .tag{display:inline-block;font-family:var(--display);padding:.25rem .75rem;margin-bottom:1.5rem;font-size:.85rem;text-transform:uppercase}
+  .acao h3{font-family:var(--display);text-transform:uppercase;font-size:clamp(2rem,4vw,3.75rem);line-height:1;margin-bottom:1.5rem}
+  .acao p{font-size:1.125rem;max-width:24rem;margin-bottom:2rem}
+  .arrow{display:inline-flex;align-items:center;gap:1rem;font-family:var(--display);font-size:1.25rem;text-transform:uppercase;transition:gap .2s}
+  @media(min-width:768px){.arrow{font-size:1.5rem}}
+  .acao:hover .arrow{gap:2rem}
+  .acao.batalha{background:var(--gray)} .acao.batalha .tag{background:var(--orange);color:var(--fg)} .acao.batalha p{color:var(--muted)} .acao.batalha .arrow{color:var(--yellow)}
+  .acao.podcast{background:var(--purple)} .acao.podcast .tag{background:var(--fg);color:var(--purple)} .acao.podcast p{color:hsla(0 0% 100% /.8)} .acao.podcast .arrow{color:var(--fg)}
+  .acao.festival{background:var(--yellow);color:var(--bg)} .acao.festival .tag{background:var(--bg);color:var(--yellow)} .acao.festival p{color:hsla(0 0% 5% /.8)}
+  .acao.formacao{background:var(--gray)} .acao.formacao .tag{background:var(--yellow);color:var(--bg)} .acao.formacao p{color:var(--muted)}
+  .acao.formacao h3,.acao.batalha h3,.acao.podcast h3,.acao.festival h3{margin-bottom:1rem}
+  .acao.festival h3,.acao.formacao h3{font-size:clamp(1.75rem,3.5vw,2.25rem)}
+
+  /* ================ CONTATO ================ */
+  .contato{border-top:4px solid var(--fg);background:var(--orange);padding:5rem 1.5rem}
+  .contato-grid{display:grid;grid-template-columns:1fr;gap:3rem;align-items:flex-start}
+  @media(min-width:768px){.contato-grid{grid-template-columns:1fr 1fr;gap:4rem}}
+  .contato h2{font-family:var(--display);text-transform:uppercase;font-size:clamp(3rem,7vw,4.5rem);line-height:1;margin-bottom:2rem}
+  .contato h2 .b{color:var(--bg)}
+  .info{display:flex;flex-direction:column;gap:1rem;font-size:1.125rem;font-weight:500}
+  @media(min-width:768px){.info{font-size:1.25rem}}
+  .info p{display:flex;align-items:center;gap:.75rem}
+  .socials{display:flex;gap:1.5rem;margin-top:2rem}
+  .socials a{display:flex;align-items:center;gap:.5rem;font-family:var(--display);font-size:1.125rem;text-transform:uppercase;transition:color .2s}
+  .socials a:hover{color:var(--bg)}
+  .form{display:flex;flex-direction:column;gap:1.5rem}
+  .field{border-bottom:4px solid var(--bg);padding-bottom:.5rem}
+  .field input,.field textarea{
+    width:100%;background:transparent;border:none;outline:none;
+    font-family:var(--display);text-transform:uppercase;font-size:1.5rem;resize:none;
+  }
+  @media(min-width:768px){.field input,.field textarea{font-size:1.875rem}.field textarea{font-size:1.5rem}}
+  .field input::placeholder,.field textarea::placeholder{color:hsla(0 0% 5% /.6)}
+  .submit{
+    width:100%;background:var(--bg);color:var(--fg);padding:1.25rem;
+    font-family:var(--display);text-transform:uppercase;font-size:1.5rem;cursor:pointer;
+    transition:background .2s,color .2s;
+  }
+  @media(min-width:768px){.submit{font-size:1.875rem;padding:1.5rem}}
+  .submit:hover{background:var(--fg);color:var(--bg)}
+
+  /* ================ FOOTER ================ */
+  .footer{background:var(--bg);padding:2.5rem 1.5rem;border-top:1px solid hsla(0 0% 100% /.1)}
+  .footer-inner{max-width:1280px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:1.5rem}
+  @media(min-width:768px){.footer-inner{flex-direction:row;justify-content:space-between}}
+  .footer p{font-weight:700;text-transform:uppercase;letter-spacing:-.02em;color:var(--muted);font-size:.85rem;text-align:center}
+  .footer .links{display:flex;gap:1.5rem}
+  .footer .links a{font-family:var(--display);transition:opacity .2s}
+  .footer .links a:hover{opacity:.8}
+  .footer .links .y{color:var(--yellow)}
+  .footer .links .o{color:var(--orange)}
+
+  /*ANIMAÇÕES
+  /* 1. fade-in-up */
+  @keyframes fadeUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
+  /* 2. fade-in-down */
+  @keyframes fadeDown{from{opacity:0;transform:translateY(-40px)}to{opacity:1;transform:translateY(0)}}
+  /* 3. fade-in-left */
+  @keyframes fadeLeft{from{opacity:0;transform:translateX(-60px)}to{opacity:1;transform:translateX(0)}}
+  /* 4. fade-in-right */
+  @keyframes fadeRight{from{opacity:0;transform:translateX(60px)}to{opacity:1;transform:translateX(0)}}
+  /* 5. zoom-in */
+  @keyframes zoomIn{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
+  /* 6. rotate-in */
+  @keyframes rotateIn{from{opacity:0;transform:rotate(-15deg) scale(.8)}to{opacity:1;transform:rotate(0) scale(1)}}
+  /* 7. slam (impacto) */
+  @keyframes slam{0%{opacity:0;transform:scale(2.5)}60%{opacity:1;transform:scale(.95)}100%{transform:scale(1)}}
+  /* 8. glitch (texto vibrando) */
+  @keyframes glitch{0%,100%{transform:translate(0)}20%{transform:translate(-2px,2px);text-shadow:2px 0 var(--orange),-2px 0 var(--purple)}40%{transform:translate(2px,-2px);text-shadow:-2px 0 var(--yellow),2px 0 var(--orange)}60%{transform:translate(-1px,1px)}80%{transform:translate(1px,-1px);text-shadow:2px 0 var(--purple),-2px 0 var(--yellow)}}
+  /* 9. shake (tremida) */
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+  /* 10. pulse-color (pulsar de cor) */
+  @keyframes pulseColor{0%,100%{color:var(--fg)}33%{color:var(--orange)}66%{color:var(--yellow)}}
+  /* 11. spray (entrada com blur) */
+  @keyframes spray{from{opacity:0;filter:blur(20px);transform:scale(1.2)}to{opacity:1;filter:blur(0);transform:scale(1)}}
+  /* 12. tape-stretch (estica como fita cassete) */
+  @keyframes tapeStretch{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  /* 13. marquee (esteira) */
+  @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  /* 14. bounce-in */
+  @keyframes bounceIn{0%{opacity:0;transform:translateY(-80px)}60%{opacity:1;transform:translateY(15px)}80%{transform:translateY(-7px)}100%{transform:translateY(0)}}
+  /* 15. flip-x */
+  @keyframes flipX{from{opacity:0;transform:perspective(600px) rotateX(-90deg)}to{opacity:1;transform:perspective(600px) rotateX(0)}}
+  /* 16. wheatpaste (cair torto + assentar) */
+  @keyframes wheatpaste{0%{opacity:0;transform:translateY(-100px) rotate(-12deg)}60%{opacity:1;transform:translateY(10px) rotate(3deg)}100%{transform:translateY(0) rotate(var(--rot,0deg))}}
+  /* 17. underline-grow (sublinhado animado no hover) */
+  @keyframes underlineGrow{from{width:0}to{width:100%}}
+  /* 18. blink-cursor (cursor digitando) */
+  @keyframes blink{50%{opacity:0}}
+  /* 19. arrow-bounce (seta indo e voltando) */
+  @keyframes arrowBounce{0%,100%{transform:translateX(0)}50%{transform:translateX(8px)}}
+  /* 20. neon-pulse (brilho neon pulsante) */
+  @keyframes neonPulse{0%,100%{text-shadow:0 0 4px var(--yellow),0 0 12px var(--orange)}50%{text-shadow:0 0 8px var(--orange),0 0 24px var(--yellow),0 0 40px var(--orange)}}
+
+  /* ----- estado inicial p/ reveal no scroll ----- */
+  .reveal{opacity:0;will-change:transform,opacity}
+  .reveal.in{opacity:1}
+  .reveal.up.in{animation:fadeUp .8s cubic-bezier(.2,.8,.2,1) both}
+  .reveal.down.in{animation:fadeDown .8s cubic-bezier(.2,.8,.2,1) both}
+  .reveal.left.in{animation:fadeLeft .8s cubic-bezier(.2,.8,.2,1) both}
+  .reveal.right.in{animation:fadeRight .8s cubic-bezier(.2,.8,.2,1) both}
+  .reveal.zoom.in{animation:zoomIn .7s cubic-bezier(.2,.8,.2,1) both}
+  .reveal.rot.in{animation:rotateIn .8s cubic-bezier(.2,.8,.2,1) both}
+  .reveal.slam.in{animation:slam .7s cubic-bezier(.2,.8,.2,1) both}
+  .reveal.bounce.in{animation:bounceIn .9s cubic-bezier(.2,.8,.2,1) both}
+  .reveal.flip.in{animation:flipX .8s ease-out both}
+  .reveal.spray.in{animation:spray .9s ease-out both}
+  .reveal.wp-anim.in{animation:wheatpaste .9s cubic-bezier(.2,.8,.2,1) both}
+  .delay-1{animation-delay:.1s} .delay-2{animation-delay:.25s}
+  .delay-3{animation-delay:.4s} .delay-4{animation-delay:.55s}
+
+  /* aplicações específicas */
+  .hero h1 .y{display:inline-block;animation:slam 1s cubic-bezier(.2,.8,.2,1) both}
+  .hero h1 .o{display:inline-block;animation:slam 1s cubic-bezier(.2,.8,.2,1) .2s both}
+  .hero h1:hover .y{animation:glitch .6s steps(2) infinite}
+  .hero h1:hover .o{animation:neonPulse 1.2s ease-in-out infinite}
+  .hero p{animation:fadeUp .8s ease-out .4s both}
+  .hero .btn-row{animation:fadeUp .8s ease-out .6s both}
+  .logo{transition:transform .2s}
+  .logo:hover{animation:shake .4s ease-in-out}
+  .nav-cta:hover{animation:pulseColor 1.2s linear infinite}
+  .acao .arrow span{display:inline-block;animation:arrowBounce 1.4s ease-in-out infinite}
+  .submit{position:relative;overflow:hidden}
+  .submit::after{content:"";position:absolute;left:0;bottom:0;height:4px;width:100%;background:var(--orange);transform:scaleX(0);transform-origin:left;transition:transform .4s}
+  .submit:hover::after{transform:scaleX(1);animation:tapeStretch .4s ease-out}
+  .sobre-head .bar{transform-origin:left;animation:tapeStretch .9s cubic-bezier(.2,.8,.2,1) .2s both}
+  .nav-links a{position:relative}
+  .nav-links a::after{content:"";position:absolute;left:0;bottom:-4px;height:2px;background:var(--yellow);width:0}
+  .nav-links a:hover::after{animation:underlineGrow .3s ease-out forwards}
+  .footer p::after{content:"_";display:inline-block;margin-left:2px;animation:blink 1s steps(2) infinite;color:var(--orange)}
+
+  /* marquee bar entre seções */
+  .marquee{overflow:hidden;background:var(--yellow);color:var(--bg);border-top:4px solid var(--bg);border-bottom:4px solid var(--bg);padding:.75rem 0}
+  .marquee-track{display:flex;gap:3rem;width:max-content;animation:marquee 22s linear infinite;font-family:var(--display);font-size:1.25rem;text-transform:uppercase;letter-spacing:.05em;white-space:nowrap}
+  .marquee-track span{display:inline-flex;align-items:center;gap:3rem}
+  .marquee-track i{font-style:normal;color:var(--purple)}
+
+  @media(prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .reveal{opacity:1!important}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="nav">
+  <div class="logo">Educa<span class="o">Rap</span> <span class="p">UFRB</span></div>
+  <div class="nav-links">
+    <a href="#sobre">Sobre</a>
+    <a href="#acoes">Ações</a>
+    <a href="#contato" class="nav-cta">Conectar</a>
+  </div>
+  <button class="menu-btn" id="menuBtn" aria-label="Menu">
+    <svg id="iconMenu" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+    <svg id="iconClose" style="display:none" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+  </button>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#sobre" class="m-link">Sobre</a>
+    <a href="#acoes" class="m-link">Ações</a>
+    <a href="#contato" class="m-link cta">Conectar</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <h1>A Voz que <span class="y">Ocupa</span>,<br>A Rima que <span class="o">Liberta</span></h1>
+    <p>Programa de extensão e Ponto de Cultura da UFRB. Transformando a academia e o Recôncavo através do Hip-Hop, do Flow e do Conhecimento.</p>
+    <div class="btn-row">
+      <a href="#acoes" class="btn btn-primary">Entrar na Roda</a>
+      <a href="https://www.youtube.com/@EducaRapTV" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Assistir no YouTube</a>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>EducaRap UFRB <i>★</i> Hip-Hop é Educação <i>★</i> Rap é compromisso <i>★</i> Ponto de Cultura <i>★</i> A rima liberta <i>★</i> </span>
+    <span>EducaRap UFRB <i>★</i> Hip-Hop é Educação <i>★</i> Rap é compromisso <i>★</i> Ponto de Cultura <i>★</i> A rima liberta <i>★</i> </span>
+  </div>
+</div>
+
+<!-- SOBRE -->
+<section id="sobre" class="sobre">
+  <div class="container sobre-grid">
+    <div class="sobre-head reveal left">
+      <h2>Nossa<br>História</h2>
+      <div class="bar"></div>
+    </div>
+    <div class="cards">
+      <div class="wp r1 reveal wp-anim"><h3 class="c-purple">Território</h3><p>Nascido nas entranhas da UFRB em Cruz das Almas, o EducaRap é a ponte entre o saber ancestral do Hip-Hop e a produção acadêmica contemporânea.</p></div>
+      <div class="wp r2 reveal wp-anim delay-1"><h3>Programa Rap é o Som na rádio FM</h3><p>O programa traz Músicas, conversas e entrevistas com artistas independentes do Recôncavo. Um espaço de troca, visibilidade e fortalecimento pra quem faz a cena acontecer.</p></div>
+      <div class="wp r3 reveal wp-anim delay-2"><h3 class="c-orange">Visão</h3><p>Descolonizar o currículo. Onde a tese encontra o verso, a educação se torna movimento de rua.</p></div>
+      <div class="wp r4 reveal wp-anim delay-3"><h3>Cultura</h3><p>A rua é nossa sala de aula. O microfone é nossa ferramenta de pesquisa. A batida é nosso método.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- AÇÕES -->
+<section id="acoes" class="acoes">
+  <div class="container">
+    <h2 class="reveal slam">Nossas <span class="o">Ações</span></h2>
+    <div class="acoes-grid">
+      <div class="acao batalha reveal left">
+        <span class="tag">Evento ao Vivo</span>
+        <h3>Batalha de<br>Rimas</h3>
+        <p>As batalhas de rima do EducaRap acontecem nas praças e espaços públicos de Cruz das Almas e região, promovendo a cultura Hip-Hop como ferramenta educativa.</p>
+        <a href="https://www.instagram.com/educarapufrb/" target="_blank" rel="noopener noreferrer" class="arrow">Saiba Mais <span>→</span></a>
+      </div>
+      <div class="acao podcast reveal right">
+        <span class="tag">Podcast</span>
+        <h3>Rap é<br>o Som</h3>
+        <p>Podcast com entrevistas, debates sobre cultura Hip-Hop, educação e política no Recôncavo Baiano. Novos episódios no YouTube.</p>
+        <a href="https://www.youtube.com/@EducaRapTV" target="_blank" rel="noopener noreferrer" class="arrow">Ouvir Agora <span>→</span></a>
+      </div>
+    </div>
+    <div class="acoes-grid" style="margin-top:.25rem">
+      <div class="acao festival reveal flip">
+        <span class="tag">Festival</span>
+        <h3>Semana do Hip-Hop</h3>
+        <p>Festival anual com shows, oficinas, rodas de conversa, exposições de graffiti e documentários sobre a cultura Hip-Hop no Recôncavo.</p>
+      </div>
+      <div class="acao formacao reveal zoom">
+        <span class="tag">Formação</span>
+        <h3>Oficinas & Workshops</h3>
+        <p>Beatmaking, rima, graffiti, DJ, dança e produção audiovisual. Formação contínua para jovens do Recôncavo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section id="contato" class="contato">
+  <div class="container contato-grid">
+    <div>
+      <h2 class="reveal bounce">Mande seu<br><span class="b">Sinal</span></h2>
+      <div class="info">
+        <p><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg> educarap@gmail.com</p>
+        <p><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> Cruz das Almas - Bahia</p>
+      </div>
+      <div class="socials">
+        <a href="https://www.instagram.com/educarapufrb/" target="_blank" rel="noopener noreferrer">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          Insta
+        </a>
+        <a href="https://www.youtube.com/@EducaRapTV" target="_blank" rel="noopener noreferrer">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg>
+          YouTube
+        </a>
+      </div>
+    </div>
+    <form class="form reveal right" id="contactForm">
+      <div class="field"><input type="text" placeholder="Nome ou Vulgo" required></div>
+      <div class="field"><input type="email" placeholder="Email" required></div>
+      <div class="field"><textarea placeholder="Sua Mensagem" rows="3" required></textarea></div>
+      <button type="submit" class="submit">Enviar Mensagem</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <p>© 2026 EducaRap UFRB, ponto de Cultura. Todos os direitos reservados aos versos.</p>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    var btn = document.getElementById("menuBtn");
+    var menu = document.getElementById("mobileMenu");
+    var iM = document.getElementById("iconMenu");
+    var iC = document.getElementById("iconClose");
+    btn.addEventListener("click", function(){
+      var isOpen = menu.classList.toggle("open");
+      iM.style.display = isOpen ? "none" : "block";
+      iC.style.display = isOpen ? "block" : "none";
+    });
+    document.querySelectorAll(".m-link").forEach(function(a){
+      a.addEventListener("click", function(){
+        menu.classList.remove("open");
+        iM.style.display = "block";
+        iC.style.display = "none";
+      });
+    });
+   document.getElementById("contactForm").addEventListener("submit", function(e){
+  e.preventDefault();
+
+  var nome = document.querySelector('input[type="text"]').value.trim();
+  var email = document.querySelector('input[type="email"]').value.trim();
+  var mensagem = document.querySelector('textarea').value.trim();
+
+  if(!nome || !email || !mensagem){
+    alert("Preenche tudo direito.");
+    return;
+  }
+
+  var texto = encodeURIComponent(
+    "Olá, meu nome é " + nome + "\nEmail: " + email + "\n\n" + mensagem
+  );
+
+  var numero = "5575981194823";
+
+  window.location.href = "https://wa.me/" + numero + "?text=" + texto;
+});
+
+    // Reveal on scroll (IntersectionObserver)
+    var els = document.querySelectorAll(".reveal");
+    if ("IntersectionObserver" in window){
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(en){
+          if (en.isIntersecting){
+            en.target.classList.add("in");
+            io.unobserve(en.target);
+          }
+        });
+      }, {threshold:0.15, rootMargin:"0px 0px -60px 0px"});
+      els.forEach(function(el){ io.observe(el); });
+    } else {
+      els.forEach(function(el){ el.classList.add("in"); });
+    }
+
+    // Tilt 3D nos cards .acao (mouse parallax)
+    document.querySelectorAll(".acao").forEach(function(card){
+      card.addEventListener("mousemove", function(e){
+        var r = card.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width - .5;
+        var y = (e.clientY - r.top) / r.height - .5;
+        card.style.transform = "perspective(900px) rotateX(" + (-y*6) + "deg) rotateY(" + (x*6) + "deg) translateZ(0)";
+      });
+      card.addEventListener("mouseleave", function(){
+        card.style.transform = "";
+      });
+    });
+  })();
+</script>
+</body>
+</html>
